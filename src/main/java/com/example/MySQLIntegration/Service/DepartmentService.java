@@ -1,6 +1,8 @@
 package com.example.MySQLIntegration.Service;
 
 import com.example.MySQLIntegration.Entity.Department;
+import com.example.MySQLIntegration.Exceptions.EntityIdMismatchException;
+import com.example.MySQLIntegration.Exceptions.InvalidEntityInsertion;
 import com.example.MySQLIntegration.Repository.DepartmentRepository;
 import com.example.MySQLIntegration.RequestObjects.DepartmentRequestObject;
 import com.example.MySQLIntegration.ResponseObjects.DepartmentResponseObject;
@@ -27,7 +29,7 @@ public class DepartmentService {
             return toResponseObject(department);
         }
 
-        throw new Exception("Invalid input or type mismatch");
+        throw new InvalidEntityInsertion("Invalid input or type mismatch");
     }
 
 
@@ -38,13 +40,13 @@ public class DepartmentService {
 
     public Department getDepartmentById(Integer id) {
         return departmentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Department not found"));
+                .orElseThrow(() -> new EntityIdMismatchException(Department.class,id));
     }
 
 
     public DepartmentResponseObject updateDepartment(DepartmentRequestObject request) throws Exception {
         Department existing = departmentRepository.findById(request.getId())
-                .orElseThrow(() -> new RuntimeException("Department not found"));
+                .orElseThrow(() -> new InvalidEntityInsertion("Department not found"));
 
         if (Validations.isNotBlank(request.getName())) {
             existing.setName(request.getName());
@@ -52,7 +54,7 @@ public class DepartmentService {
             return toResponseObject(existing);
         }
 
-        throw new Exception("Invalid input");
+        throw new InvalidEntityInsertion("Invalid input");
     }
 
 
@@ -60,6 +62,7 @@ public class DepartmentService {
         Department department = departmentRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Department not found"));
         department.setIsActive(Boolean.FALSE);
+        departmentRepository.save(department);
     }
 
 

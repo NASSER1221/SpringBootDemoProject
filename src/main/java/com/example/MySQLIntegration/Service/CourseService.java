@@ -131,6 +131,7 @@ public class CourseService {
         Course course = courseRepository.findById(id).orElseThrow(() -> new Exception("Course was not found"));
         if (Validations.isNotNull(course)) {
             course.setIsActive(Boolean.FALSE);
+            courseRepository.save(course);
         }
     }
 

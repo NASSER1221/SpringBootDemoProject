@@ -10,9 +10,11 @@ import com.example.MySQLIntegration.RequestObjects.StudentRequestObject;
 import com.example.MySQLIntegration.ResponseObjects.StudentResponseObject;
 import com.example.MySQLIntegration.Validations.Validations;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -103,4 +105,35 @@ public class StudentService {
     }
 
 
+
+    @SneakyThrows
+    public List< StudentResponseObject> showAllStudents () {
+        return Collections.singletonList((StudentResponseObject) studentRepository.findAll().stream().map(this::studentToResponse).toList());
+       /* List<StudentResponseObject> response=new ArrayList<>();
+        List<Student> studentList=studentRepository.findAll();
+        for (Student student:studentList){
+            response.add(studentToResponse(student));
+        }
+        return response;
+    }
+
+        */
+    }
+
+
+    public void deleteStudent(Integer studentId) throws Exception {
+
+        Student student=studentRepository.findById(studentId).
+                orElseThrow(()-> new Exception("Student was not found"));
+        student.setIsActive(Boolean.FALSE);
+        studentRepository.save(student);
+
+    }
+
+    public StudentResponseObject getStudentById(Integer studentId) throws Exception {
+        Student student=studentRepository.findById(studentId).
+                orElseThrow(()-> new Exception("Student was not found"));
+
+        return studentToResponse(student);
+    }
 }

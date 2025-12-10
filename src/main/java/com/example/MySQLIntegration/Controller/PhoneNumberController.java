@@ -2,6 +2,7 @@ package com.example.MySQLIntegration.Controller;
 
 import com.example.MySQLIntegration.RequestObjects.PhoneNumberRequestObject;
 import com.example.MySQLIntegration.ResponseObjects.PhoneNumberResponseObject;
+import com.example.MySQLIntegration.Service.PhoneNumberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,13 +16,14 @@ public class PhoneNumberController {
     private final PhoneNumberService phoneNumberService;
 
     @PostMapping("/create")
-    public PhoneNumberResponseObject createPhoneNumber(@RequestBody PhoneNumberRequestObject phoneNumberRequest) {
+    public PhoneNumberResponseObject createPhoneNumber(@RequestBody PhoneNumberRequestObject phoneNumberRequest) throws Exception {
         return phoneNumberService.createPhoneNumber(phoneNumberRequest);
     }
 
     @GetMapping("/getAll")
-    public List<PhoneNumberResponseObject> getAllPhoneNumbers() {
-        return phoneNumberService.getAllPhoneNumbers();
+    public List<PhoneNumberResponseObject> getAllPhoneNumbers()
+    {
+        return phoneNumberService.displayAllPhoneNumbers();
     }
 
     @GetMapping("/get/{id}")
@@ -35,7 +37,7 @@ public class PhoneNumberController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public String deletePhoneNumber(@PathVariable Integer id) {
+    public String deletePhoneNumber(@PathVariable Integer id) throws Exception {
         phoneNumberService.deletePhoneNumber(id);
         return "Phone number deleted successfully";
     }

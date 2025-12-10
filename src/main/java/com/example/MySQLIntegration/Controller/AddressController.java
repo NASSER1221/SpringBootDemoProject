@@ -2,6 +2,7 @@ package com.example.MySQLIntegration.Controller;
 
 import com.example.MySQLIntegration.RequestObjects.AddressRequestObject;
 import com.example.MySQLIntegration.ResponseObjects.AddressResponseObject;
+import com.example.MySQLIntegration.Service.AddressService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,7 +16,7 @@ public class AddressController {
     private final AddressService addressService;
 
     @PostMapping("/create")
-    public AddressResponseObject createAddress(@RequestBody AddressRequestObject addressRequest) {
+    public AddressResponseObject createAddress(@RequestBody AddressRequestObject addressRequest) throws Exception {
         return addressService.createAddress(addressRequest);
     }
 
@@ -35,7 +36,7 @@ public class AddressController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public String deleteAddress(@PathVariable Integer id) {
+    public String deleteAddress(@PathVariable Integer id) throws Exception {
         addressService.deleteAddress(id);
         return "Address deleted successfully";
     }

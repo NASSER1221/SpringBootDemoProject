@@ -2,6 +2,7 @@ package com.example.MySQLIntegration.Service;
 
 import com.example.MySQLIntegration.Entity.Department;
 import com.example.MySQLIntegration.Entity.Instructor;
+import com.example.MySQLIntegration.Exceptions.EntityIdMismatchException;
 import com.example.MySQLIntegration.Mapper.InstructorMapper;
 import com.example.MySQLIntegration.Repository.DepartmentRepository;
 import com.example.MySQLIntegration.Repository.InstructorRepository;
@@ -110,7 +111,7 @@ public class InstructorService {
                     address(requestObject.getAddress()).
                     department(department)
                     .build();
-            instructor = instructorRepository.save(instructor);
+            instructorRepository.save(instructor);
             return toResponseObject(instructor);
         }
         throw new Exception("Invalid input or Type mismatch");
@@ -123,7 +124,7 @@ public class InstructorService {
 
     public Instructor getInstructorById(Integer id) throws Exception {
         return instructorRepository.findById(id)
-                .orElseThrow(() -> new Exception("Instructor was not found"));
+                .orElseThrow(() -> new EntityIdMismatchException(Instructor.class,id));
     }
 
     public InstructorResponseObject updateInstructor(InstructorRequestObject requestObject) throws Exception {
@@ -149,10 +150,13 @@ public class InstructorService {
 
 
     public void deleteInstructor(Integer instructorId) throws Exception {
-        Instructor instructor = instructorRepository.findById(instructorId).
-                orElseThrow(() -> new Exception("instructor was not found"));
-        instructor.setIsActive(Boolean.FALSE);
-
+        if(Validations.isNotNull(instructorId)) {
+            Instructor instructor = instructorRepository.findById(instructorId).
+                    orElseThrow(() -> new Exception("instructor was not found"));
+            instructor.setIsActive(Boolean.FALSE);
+            instructorRepository.save(instructor);
+        }
+        throw new EntityIdMismatchException(Instructor.class,instructorId);
     }
 
 }

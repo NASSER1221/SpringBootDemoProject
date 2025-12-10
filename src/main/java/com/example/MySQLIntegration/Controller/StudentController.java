@@ -22,7 +22,7 @@ public class StudentController {
 
     @GetMapping("/getAll")
     public List<StudentResponseObject> getAllStudents() {
-        return studentService.getAllStudents();
+        return studentService.showAllStudents();
     }
 
     @GetMapping("/get/{id}")
@@ -36,7 +36,7 @@ public class StudentController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public String deleteStudent(@PathVariable Integer id) {
+    public String deleteStudent(@PathVariable Integer id) throws Exception {
         studentService.deleteStudent(id);
         return "Student deleted successfully";
     }
